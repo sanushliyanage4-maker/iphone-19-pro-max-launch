@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" class="is-loading">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>iPhone 19 Pro Max</title>
+  <meta name="description" content="iPhone 19 Pro Max concept launch. A new perspective.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/model/source/apple_iphone_18_pro_max_burgundy.glb" as="fetch" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__label">iPhone 19 Pro Max</span>
+      <span class="loader__track"><span class="loader__bar" id="loaderBar"></span></span>
+      <span class="loader__pct" id="loaderPct">0</span>
+    </div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#overview" aria-label="Apple">Apple</a>
+    <nav class="nav__links" aria-label="Product">
+      <a href="#overview">Overview</a>
+      <a href="#design">Design</a>
+      <a href="#camera">Camera</a>
+      <a href="#performance">Performance</a>
+      <a href="#specs">Specifications</a>
+    </nav>
+    <a class="nav__buy" href="#buy">Buy</a>
+  </header>
+
+  <canvas class="stage" id="stage" aria-hidden="true"></canvas>
+  <div class="plabels" id="plabels" aria-hidden="true"></div>
+
+  <main>
+
+    <section class="pin hero" id="overview" style="--h:320vh">
+      <div class="pin__frame hero__frame">
+        <div class="hero__bg"><img src="assets/terrain.jpg" alt="" fetchpriority="high"></div>
+        <div class="hero__scrim"></div>
+        <div class="hero__ui">
+          <h1 class="hero__title" aria-label="iPhone 19 Pro Max. A new perspective.">
+            <span class="ln"><span class="ln-i">iPhone 19 Pro Max.</span></span>
+            <span class="ln ln--mute"><span class="ln-i">A new perspective.</span></span>
+          </h1>
+          <div class="hero__meta">
+            <p class="hero__copy">A grade 5 titanium band. A camera system that sees further. The A20&nbsp;Pro chip. Rebuilt from the inside out.</p>
+            <p class="hero__cue"><span class="hero__cue-line"></span>Scroll to take it apart</p>
+          </div>
+          <p class="hero__eyebrow">Introducing</p>
+        </div>
+        <span class="hero__hint" aria-hidden="true"></span>
+      </div>
+    </section>
+
+    <section class="pin assembly" id="assembly" style="--h:820vh">
+      <div class="pin__frame">
+        <div class="asm__head" data-step-group="asmHead">
+          <p class="eyebrow">Engineering</p>
+          <h2 class="h2"><span class="ln"><span class="ln-i">Every layer,</span></span><span class="ln"><span class="ln-i">in its place.</span></span></h2>
+        </div>
+
+        <ol class="asm__phases" id="asmPhases">
+          <li class="asm__phase"><span class="asm__num">01</span><div><h3 class="asm__title"><span class="ln"><span class="ln-i">The core</span></span></h3><p class="asm__text">A20 Pro on a two-layer stacked logic board, cooled by a laser-welded copper vapor chamber.</p></div></li>
+          <li class="asm__phase"><span class="asm__num">02</span><div><h3 class="asm__title"><span class="ln"><span class="ln-i">The power</span></span></h3><p class="asm__text">A steel-cased battery, and behind it a 25W MagSafe coil ringed by alignment magnets.</p></div></li>
+          <li class="asm__phase"><span class="asm__num">03</span><div><h3 class="asm__title"><span class="ln"><span class="ln-i">The camera</span></span></h3><p class="asm__text">Three 48MP sensor-shift modules, each with its own stack of lens elements, drop into place.</p></div></li>
+          <li class="asm__phase"><span class="asm__num">04</span><div><h3 class="asm__title"><span class="ln"><span class="ln-i">The structure</span></span></h3><p class="asm__text">An aluminium midframe, speakers and Taptic Engine close inside a titanium band.</p></div></li>
+          <li class="asm__phase"><span class="asm__num">05</span><div><h3 class="asm__title"><span class="ln"><span class="ln-i">The display</span></span></h3><p class="asm__text">TrueDepth, the OLED panel and its touch layer bond beneath Ceramic Shield 2.</p></div></li>
+          <li class="asm__phase"><span class="asm__num">06</span><div><h3 class="asm__title"><span class="ln"><span class="ln-i">The finish</span></span></h3><p class="asm__text">Colour-infused rear glass and the camera plateau seal the stack.</p></div></li>
+        </ol>
+
+        <div class="asm__counter" aria-hidden="true">
+          <span class="asm__count" id="asmCount">00</span><span class="asm__total">/ 06</span>
+          <span class="asm__rail"><span class="asm__fill" id="asmFill"></span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="pin design light" id="design" style="--h:620vh">
+      <div class="pin__frame">
+        <div class="design__head step" data-design="0">
+          <p class="eyebrow">Design</p>
+          <h2 class="display"><span class="ln"><span class="ln-i">Designed to be</span></span><span class="ln"><span class="ln-i">experienced.</span></span></h2>
+        </div>
+        <div class="design__note step" data-design="1">
+          <p class="eyebrow">Titanium band</p>
+          <h3 class="h3"><span class="ln"><span class="ln-i">Grade 5 titanium.</span></span><span class="ln"><span class="ln-i">Brushed to a soft line.</span></span></h3>
+          <p class="body">Machined from a single billet, the band is stronger than stainless steel and lighter in the hand. Its edge is rounded by 0.4&nbsp;mm so it never presses back.</p>
+        </div>
+        <div class="design__note design__note--left step" data-design="2">
+          <p class="eyebrow">Camera Control</p>
+          <h3 class="h3"><span class="ln"><span class="ln-i">A button that</span></span><span class="ln"><span class="ln-i">feels the frame.</span></span></h3>
+          <p class="body">Sapphire crystal over a pressure sensor and a capacitive surface. Press to open the camera, slide to change the shot.</p>
+        </div>
+        <div class="design__note step" data-design="3">
+          <p class="eyebrow">Camera architecture</p>
+          <h3 class="h3"><span class="ln"><span class="ln-i">One plateau.</span></span><span class="ln"><span class="ln-i">Three lenses.</span></span></h3>
+          <p class="body">The lenses, flash and LiDAR Scanner sit flush in a full-width plateau cut from the same titanium as the band.</p>
+        </div>
+        <div class="design__note design__note--right step" data-design="4">
+          <p class="eyebrow">Rear glass</p>
+          <h3 class="h3"><span class="ln"><span class="ln-i">Colour, all the</span></span><span class="ln"><span class="ln-i">way through.</span></span></h3>
+          <p class="body">The colour is infused into the glass itself, then etched to a matte finish that catches light and lets fingerprints go.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pin camera" id="camera" style="--h:340vh">
+      <div class="pin__frame">
+        <div class="camera__intro">
+          <p class="eyebrow">Camera</p>
+          <h2 class="display" data-reveal><span class="ln"><span class="ln-i">Every detail</span></span><span class="ln"><span class="ln-i">tells a story.</span></span></h2>
+          <p class="body body--wide">Three 48MP cameras and one computational pipeline that reads light the way your eyes do.</p>
+        </div>
+        <figure class="lens-reveal" id="lensReveal">
+          <img src="assets/terrain.jpg" alt="Sample photograph: sunlit lunar highlands under a black sky" loading="lazy">
+          <figcaption class="photo-cap"><span>48MP Fusion</span><span>24 mm</span><span>ƒ/1.78</span><span>1/250 s</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="pin zoom" id="zoom" style="--h:320vh">
+      <div class="pin__frame zoom__frame">
+        <div class="zoom__img"><img id="zoomImg" src="assets/terrain.jpg" alt="The same photograph, zooming toward the summit" loading="lazy"></div>
+        <div class="zoom__copy">
+          <h3 class="h3"><span class="ln"><span class="ln-i">Closer than</span></span><span class="ln"><span class="ln-i">you can walk.</span></span></h3>
+          <p class="body">A tetraprism telephoto reaches 8× at optical quality, so the summit holds its edges.</p>
+        </div>
+        <ol class="zoom__scale" id="zoomScale" aria-label="Zoom level">
+          <li class="is-active">1×</li><li>2×</li><li>4×</li><li>8×</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="compare" id="compare">
+      <div class="compare__head">
+        <h3 class="h3" data-reveal><span class="ln"><span class="ln-i">Detail that holds up.</span></span></h3>
+        <p class="body">Drag across the frame to compare a 12MP capture with a 48MP Fusion frame.</p>
+      </div>
+      <div class="compare__stage" id="compareStage">
+        <img class="compare__img compare__img--lo" src="assets/terrain.jpg" alt="" loading="lazy">
+        <div class="compare__hi" id="compareHi"><img class="compare__img" src="assets/terrain.jpg" alt="Crater field in high detail" loading="lazy"></div>
+        <span class="compare__tag compare__tag--l">12MP</span>
+        <span class="compare__tag compare__tag--r">48MP Fusion</span>
+        <button class="compare__handle" id="compareHandle" role="slider" aria-label="Comparison position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span></span></button>
+      </div>
+    </section>
+
+    <section class="pin display-sec" id="display" style="--h:520vh">
+      <div class="pin__frame">
+        <div class="side-copy step" data-display="0">
+          <p class="eyebrow">Display</p>
+          <h2 class="display"><span class="ln"><span class="ln-i">A world</span></span><span class="ln"><span class="ln-i">of its own.</span></span></h2>
+        </div>
+        <div class="side-copy step" data-display="1">
+          <h3 class="h3"><span class="ln"><span class="ln-i">3000 nits outdoors.</span></span><span class="ln"><span class="ln-i">1 nit at night.</span></span></h3>
+          <p class="body">The 6.9-inch Super Retina XDR panel adapts from noon sun to a dark room, refreshing anywhere from 1&nbsp;Hz to 120&nbsp;Hz.</p>
+        </div>
+        <div class="side-copy step" data-display="2">
+          <h3 class="h3"><span class="ln"><span class="ln-i">Thinner borders.</span></span><span class="ln"><span class="ln-i">More picture.</span></span></h3>
+          <p class="body">Border-reduction structure pushes the image to within 1.15&nbsp;mm of the titanium edge.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pin perf" id="performance" style="--h:520vh">
+      <div class="pin__frame">
+        <div class="perf__copy step" data-perf="0">
+          <p class="eyebrow">A20 Pro</p>
+          <h2 class="display"><span class="ln"><span class="ln-i">Power in</span></span><span class="ln"><span class="ln-i">every frame.</span></span></h2>
+        </div>
+        <div class="perf__copy perf__copy--low step" data-perf="1">
+          <p class="mono">3 nm &nbsp;·&nbsp; 6-core CPU &nbsp;·&nbsp; 6-core GPU &nbsp;·&nbsp; 16-core Neural Engine</p>
+          <p class="body">Sustained performance for ray-traced games, 4K120 ProRes and on-device intelligence, without breaking a sweat.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pin finish" id="finish" style="--h:220vh">
+      <div class="pin__frame">
+        <div class="finish__head">
+          <p class="eyebrow">Finish</p>
+          <h2 class="finish__name" aria-live="polite"><span class="ln"><span class="ln-i" id="finishName">Deep Burgundy</span></span></h2>
+        </div>
+        <div class="finish__picker" role="radiogroup" aria-label="Choose a finish" id="finishPicker"></div>
+      </div>
+    </section>
+
+    <section class="final light" id="buy">
+      <div class="final__hero">
+        <h2 class="final__title" data-reveal><span class="ln"><span class="ln-i">iPhone 19 Pro Max.</span></span></h2>
+        <p class="final__sub" data-reveal><span class="ln"><span class="ln-i">Engineered for what comes next.</span></span></p>
+      </div>
+
+      <div class="purchase">
+        <div class="purchase__price">
+          <p class="eyebrow">Pricing</p>
+          <p class="price"><span id="price">$1,199</span></p>
+          <p class="body small">or <span id="monthly">$49.95</span>/mo. for 24 mo. Placeholder pricing.</p>
+          <a class="buy-btn" href="#buy">Buy now</a>
+        </div>
+        <div class="purchase__opts">
+          <fieldset class="opt">
+            <legend class="eyebrow">Storage</legend>
+            <div class="opt__row" id="storage">
+              <label><input type="radio" name="storage" value="0" checked><span>256GB</span></label>
+              <label><input type="radio" name="storage" value="200"><span>512GB</span></label>
+              <label><input type="radio" name="storage" value="400"><span>1TB</span></label>
+              <label><input type="radio" name="storage" value="800"><span>2TB</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="opt">
+            <legend class="eyebrow">Finish · <span id="finishLabel">Deep Burgundy</span></legend>
+            <div class="opt__row opt__row--swatch" id="finishPicker2"></div>
+          </fieldset>
+        </div>
+      </div>
+
+      <div class="specs" id="specs">
+        <h3 class="h3">Tech specs</h3>
+        <dl class="specs__grid">
+          <div><dt>Display</dt><dd>6.9-inch Super Retina XDR, ProMotion 1–120&nbsp;Hz, 3000 nits peak</dd></div>
+          <div><dt>Chip</dt><dd>A20 Pro, 3&nbsp;nm. 6-core CPU, 6-core GPU, 16-core Neural Engine</dd></div>
+          <div><dt>Camera</dt><dd>48MP Fusion, 48MP Ultra Wide, 48MP 8× Telephoto. 24MP front</dd></div>
+          <div><dt>Video</dt><dd>4K120 Dolby Vision, ProRes Log, spatial audio capture</dd></div>
+          <div><dt>Battery</dt><dd>Up to 33 hours video playback. 25W MagSafe, 45W wired</dd></div>
+          <div><dt>Materials</dt><dd>Grade 5 titanium band, colour-infused matte glass, Ceramic Shield 2</dd></div>
+          <div><dt>Connectivity</dt><dd>5G, Wi-Fi 7, Bluetooth 6, Thread, USB&nbsp;3 (USB-C) up to 10&nbsp;Gb/s</dd></div>
+          <div><dt>Dimensions</dt><dd>163.0 × 77.6 × 8.75&nbsp;mm, 221&nbsp;g</dd></div>
+        </dl>
+      </div>
+
+      <footer class="foot">
+        <p>A fictional product concept. Specifications and pricing are placeholders. Not affiliated with or endorsed by Apple&nbsp;Inc.</p>
+      </footer>
+    </section>
+  </main>
+
+  <div class="nogl" id="nogl" hidden>
+    <p>This experience renders the product in real-time 3D. Your browser has WebGL turned off, so you are seeing the still version.</p>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
