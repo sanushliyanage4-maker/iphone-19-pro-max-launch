@@ -1158,7 +1158,7 @@ function setupDom() {
   ScrollTrigger.create({ trigger: '#finish', start: 'top 30%', onEnter: () => nameIn.play(), onLeaveBack: () => nameIn.reverse() });
   gsap.fromTo('.finish__picker', { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '#finish', start: 'top 20%', toggleActions: 'play none none reverse' } });
 
-  $$('.purchase, .specs__grid > div').forEach((el, i) => {
+  $$('.purchase, .specs__grid > div, .credits__grid > div').forEach((el, i) => {
     gsap.fromTo(el, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 1.1, ease: 'expo.out', delay: (i % 4) * 0.06, scrollTrigger: { trigger: el, start: 'top 88%', toggleActions: 'play none none reverse' } });
   });
 
