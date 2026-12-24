@@ -1,0 +1,29 @@
+PASS  Waves travel at the speed they are told to
+      Set to 400 m/s, measured 393.9 m/s.
+PASS  Empty ground gives no echo
+      Loudest echo from empty ground: 0.
+PASS  Waves leave without bouncing off the edges
+      0.0% of the energy is left once the wave has gone.
+PASS  The simulation never blows up
+      At the fastest speed, after 837 steps, the highest point is 0.0003.
+PASS  Swapping hammer and listener changes nothing
+      The two recordings differ by 0.0% at most.
+PASS  An echo arrives when geometry says it should
+      Expected at 30.8 ms, arrived within 0.9 ms of it.
+PASS  The picture is brightest at the void
+      Void centre at 12.0 m, 6.0 m deep. Brightest spot is 0.8 m away.
+PASS  Voids and boulders give opposite echoes
+      Above 0 means air, below 0 means rock: void 0.39, boulder -0.31.
+PASS  The sharpest picture reveals the true speed
+      True speed 480 m/s. The sharpest picture is at 500 m/s.
+PASS  The road can be won
+      The computer player dug at 4.5 m across, 8.1 m deep.
+PASS  The railway can be won
+      The computer player dug at 13.1 m across, 5.1 m deep and 4.1 m across, 8.7 m deep.
+PASS  The playing field can be won
+      The computer player dug at 13.1 m across, 5.1 m deep.
+PASS  The harbour wall can be won
+      The computer player dug at 4.3 m across, 8.3 m deep.
+PASS  The hillside can be won
+      The computer player dug at 10.1 m across, 4.1 m deep and 16.1 m across, 6.3 m deep.
+All checks passed.

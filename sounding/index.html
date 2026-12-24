@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sounding: find what you cannot see</title>
+<meta name="claude:search" content="A science game about finding hidden things underground with sound. The player strikes the surface, listens to echoes from a real wave simulation, watches a picture of the ground build up, then marks a spot and digs. Yellow sky over dark plum ground, five survey sites. Also known as a seismic survey game, echo imaging or inverse problem simulator.">
+<meta name="description" content="Strike the ground, listen to the echoes and work out what is buried. A science game built on a real wave simulation.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23f7ce46' d='M0 0h16v6H0z'/%3E%3Cpath fill='%2325122b' d='M0 6h16v10H0z'/%3E%3Ccircle cx='8' cy='11' r='2.6' fill='none' stroke='%23ff5c93' stroke-width='1.6'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#survey">Skip to the survey</a>
+
+<header class="top wrap">
+  <p class="wordmark">Sounding</p>
+  <nav aria-label="Page">
+    <a href="#how">How it works</a>
+    <a href="#real">Real uses</a>
+    <a href="#checks">Checks</a>
+  </nav>
+  <button type="button" id="soundButton" class="quiet" aria-pressed="true">Sound on</button>
+</header>
+
+<main>
+  <section id="survey" class="survey" aria-labelledby="question">
+    <div class="wrap intro">
+      <div class="sites" role="group" aria-label="Choose a site" id="siteButtons"></div>
+      <h1 id="question">There is something under this road.</h1>
+      <p id="brief">A hollow has washed out beneath the tarmac. Find it before a bus does.</p>
+    </div>
+
+    <div class="wrap field">
+      <div class="ground">
+        <canvas id="groundCanvas" role="img" aria-label="A slice through the ground. Use the controls beside it to move the hammer and the marker."></canvas>
+      </div>
+
+      <div class="panel">
+        <p id="message" class="message" role="status"></p>
+
+        <div id="surveyControls">
+          <div class="control" id="hammerControl">
+            <label for="hammerSlider">Hammer <output id="hammerValue"></output></label>
+            <input type="range" id="hammerSlider" min="1" max="19" step="0.1" value="10">
+            <button type="button" id="strikeButton" class="main">Strike the ground</button>
+          </div>
+
+          <div class="control" id="speedControl" hidden>
+            <label for="speedSlider">Speed of sound here <output id="speedValue"></output></label>
+            <input type="range" id="speedSlider" min="300" max="640" step="10" value="400">
+            <p class="meter"><span>Listeners agree</span> <meter id="agreementMeter" min="0" max="100" value="0"></meter> <output id="agreementValue">0%</output></p>
+          </div>
+
+          <div class="control" id="markerControl" hidden>
+            <label for="markerAcross">Marker across <output id="markerAcrossValue"></output></label>
+            <input type="range" id="markerAcross" min="0.5" max="19.5" step="0.1" value="10">
+            <label for="markerDepth">Marker depth <output id="markerDepthValue"></output></label>
+            <input type="range" id="markerDepth" min="1.5" max="11.5" step="0.1" value="6">
+            <p id="markerReading" class="reading"></p>
+            <button type="button" id="digButton" class="main dig">Dig at the marker</button>
+          </div>
+
+          <div class="control views" id="viewControl" role="group" aria-label="What to show" hidden>
+            <button type="button" id="pictureButton" aria-pressed="true">Picture</button>
+            <button type="button" id="tracesButton" aria-pressed="false">Raw echoes</button>
+          </div>
+        </div>
+
+        <div id="resultControls" hidden>
+          <button type="button" id="nextButton" class="main">Next site</button>
+          <button type="button" id="replayButton" class="second">Watch the wave hit it</button>
+          <button type="button" id="againButton" class="second">Same site, new ground</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how" aria-labelledby="howTitle">
+    <div class="wrap">
+      <h2 id="howTitle">One listener hears a distance. Many hear a place.</h2>
+      <div class="how-grid">
+        <div>
+          <p>An echo that comes back after 30 milliseconds travelled 12 metres through this soil. That could be straight down and back, or off to either side. So one listener draws a whole curve of possible places.</p>
+          <p>A second listener draws a different curve. The buried thing has to sit where they cross. Add more and watch the guess tighten.</p>
+          <div class="control">
+            <label for="listenerSlider">Listeners used <output id="listenerValue">1</output></label>
+            <input type="range" id="listenerSlider" min="1" max="22" step="1" value="1">
+          </div>
+          <p id="listenerMessage" class="how-message" role="status"></p>
+        </div>
+        <div class="how-picture">
+          <canvas id="howCanvas" role="img" aria-label="Curves of possible places crossing at the buried void as listeners are added"></canvas>
+        </div>
+      </div>
+      <dl class="terms">
+        <div><dt>The wave is simulated, not animated</dt><dd>Each strike solves the wave equation for 46,800 points in the ground, 837 times over. The echoes are whatever the maths says they are.</dd></div>
+        <div><dt>The picture never sees the answer</dt><dd>It is built from the listeners' recordings and nothing else. You and the computer know exactly the same amount.</dd></div>
+        <div><dt>Yellow is air, lilac is rock</dt><dd>Air is softer than soil, so it flips an echo upside down. Rock is stiffer and sends it back the right way up.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="real" class="real" aria-labelledby="realTitle">
+    <div class="wrap">
+      <h2 id="realTitle">People have found real things this way.</h2>
+      <ul class="finds">
+        <li><strong>1936</strong><p>Inge Lehmann studied earthquake waves that turned up where they should not have, and worked out that the Earth has an inner core. Nobody has ever been within 5,000 km of it.</p></li>
+        <li><strong>Every day</strong><p>Hospital ultrasound turns echoes into a picture with this same delay-and-sum idea, many times a second.</p></li>
+        <li><strong>2023</strong><p>Radar and ultrasound from outside the Great Pyramid pinned down a hidden corridor that cosmic rays had hinted at. Then a tiny camera went in through a joint and saw it.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="checks" class="checks" aria-labelledby="checksTitle">
+    <div class="wrap">
+      <div class="checks-head">
+        <h2 id="checksTitle">Check the physics yourself.</h2>
+        <p>These tests run the same code as the game, in your browser, now. The last ones hand each site to a computer player that only gets the recordings.</p>
+        <button type="button" id="checksButton" class="main">Run the checks</button>
+        <p id="checksSummary" role="status"></p>
+      </div>
+      <ol id="checksList" class="checks-list"></ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>Made for The Unknown Code, NYXORA'27. Code written with the help of an AI assistant, Claude Code.</p>
+    <p>No libraries. Lettering is <a href="https://overpassfont.org">Overpass</a>, the open road-sign typeface. All sites are invented.</p>
+  </div>
+</footer>
+
+<script src="js/physics.js"></script>
+<script src="js/imaging.js"></script>
+<script src="js/sites.js"></script>
+<script src="js/solver.js"></script>
+<script src="js/checks.js"></script>
+<script src="js/drawing.js"></script>
+<script src="js/scenery.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/game.js"></script>
+<script src="js/lesson.js"></script>
+</body>
+</html>
